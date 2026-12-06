@@ -23,10 +23,12 @@ CALL = (
 
 
 def render() -> str:
-    # The gate accepts UTF-8 text of 1 to 280 characters, not blank.
+    # The gate accepts UTF-8 text of 1 to 280 characters, not blank,
+    # and the judge wants exactly one price plus one reason sentence.
     text = CALL.strip()
     assert 1 <= len(text) <= 280, len(text)
-    assert text.startswith("Bitcoin is $47,102")
+    assert text.startswith("Bitcoin is $47,102 at 00:00 UTC on 8 December 2026")
+    assert text.count(".") == 1 and text.endswith(".")
     return text
 
 
